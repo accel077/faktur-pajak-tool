@@ -6,6 +6,7 @@ import io
 import zipfile
 import pandas as pd
 from openpyxl import load_workbook
+import efaktur_tab
 
 # --- KONFIGURASI HALAMAN ---
 st.set_page_config(page_title="Faktur Pajak Tool Pro", layout="wide")
@@ -60,7 +61,7 @@ def reset_tab(prefix):
     st.session_state[f"{prefix}_uploader_key"] += 1
 
 # --- INISIALISASI SESSION STATE ---
-for prefix in ["ren", "cls", "mrg"]:
+for prefix in ["ren", "cls", "mrg", "efk"]:
     if f"{prefix}_data" not in st.session_state: st.session_state[f"{prefix}_data"] = None
     if f"{prefix}_results" not in st.session_state: st.session_state[f"{prefix}_results"] = None
     if f"{prefix}_uploader_key" not in st.session_state: st.session_state[f"{prefix}_uploader_key"] = 0
@@ -75,7 +76,7 @@ with st.sidebar:
     st.warning("Gunakan tombol 'Clear All' untuk mengosongkan antrean file.")
 
 st.title("📑 Faktur Pajak Tool Pro")
-tab1, tab2, tab3 = st.tabs(["🔄 Rename", "📁 Klasifikasi ZIP", "🔗 Merge PDF"])
+tab1, tab2, tab3, tab4 = st.tabs(["🔄 Rename", "📁 Klasifikasi ZIP", "🔗 Merge PDF", "🧾 e-Faktur → Coretax"])
 
 # --- TAB 1: RENAME ---
 with tab1:
@@ -163,3 +164,11 @@ with tab3:
 
     if st.session_state.mrg_data:
         st.download_button("⬇️ Download PDF Gabungan", st.session_state.mrg_data, "hasil_merge.pdf", use_container_width=True)
+
+# --- TAB 4: E-FAKTUR -> CORETAX ---
+with tab4:
+    col_head4, col_btn4 = st.columns([0.8, 0.2])
+    with col_head4: st.subheader("CSV e-Faktur → Excel Coretax")
+    with col_btn4:
+        if st.button("🗑️ Clear All", key="btn_clear_efk"): reset_tab("efk")
+    efaktur_tab.render(st.session_state.efk_uploader_key)
