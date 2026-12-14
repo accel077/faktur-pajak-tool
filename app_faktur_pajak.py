@@ -9,7 +9,7 @@ from openpyxl import load_workbook
 import efaktur_tab
 
 # --- KONFIGURASI HALAMAN ---
-st.set_page_config(page_title="Faktur Pajak Tool Pro", layout="wide")
+st.set_page_config(page_title="📑 Faktur Pajak Tool", layout="wide")
 
 # --- FUNGSI LOGIKA ---
 def extract_referensi(pdf_file):
@@ -75,7 +75,7 @@ with st.sidebar:
     st.divider()
     st.warning("Gunakan tombol 'Clear All' untuk mengosongkan antrean file.")
 
-st.title("📑 Faktur Pajak Tool Pro")
+st.title("📑 Faktur Pajak Tool V4.0")
 tab1, tab2, tab3, tab4 = st.tabs(["🔄 Rename", "📁 Klasifikasi ZIP", "🔗 Merge PDF", "🧾 e-Faktur → Coretax"])
 
 # --- TAB 1: RENAME ---
