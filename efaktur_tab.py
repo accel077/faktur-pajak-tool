@@ -31,7 +31,7 @@ def render(k):
         )
     with c2:
         st.markdown("**2. NPWP penjual**")
-        seller_in = st.text_input("NPWP penjual (16 digit)", placeholder="0020167250046000",
+        seller_in = st.text_input("NPWP penjual (16 digit)", placeholder="0000000000000000",
                                   max_chars=24, key=f"efk_npwp_{k}")
     with c3:
         st.markdown("**3. CSV e-Faktur**")
