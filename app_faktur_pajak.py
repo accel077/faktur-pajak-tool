@@ -9,7 +9,7 @@ from openpyxl import load_workbook
 import efaktur_tab
 
 # --- KONFIGURASI HALAMAN ---
-st.set_page_config(page_title="📑 Faktur Pajak Tool", layout="wide")
+st.set_page_config(page_title="Faktur Pajak Tool", page_icon="📑",  layout="wide")
 
 # --- FUNGSI LOGIKA ---
 def extract_referensi(pdf_file):
